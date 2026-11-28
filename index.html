@@ -229,7 +229,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div class="min-w-0">
-          <div class="text-base sm:text-lg font-extrabold text-navy-900 leading-tight tabular-nums">11 Tracks</div>
+          <div class="text-base sm:text-lg font-extrabold text-navy-900 leading-tight tabular-nums">10 Tracks</div>
           <div class="text-xs text-slate-500 truncate">Task Ownership Areas</div>
         </div>
       </button>
@@ -243,7 +243,7 @@
         </button>
 
         <button type="button" id="tab-btn-tasks" onclick="switchTab('tasks')" class="px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-          <span>Tasks &amp; Owners (11)</span>
+          <span>Tasks &amp; Owners (10)</span>
         </button>
       </nav>
     </div>
@@ -277,23 +277,23 @@
 
       <!-- Workbook Fidelity Note -->
       <div class="mt-7 rounded-xl bg-amber-50/90 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed">
-        <strong class="font-bold">Planning Note:</strong> All timings, durations, performer lineups, parallel arrangements, and entries marked <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">—</code>, <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">???</code>, or requiring timing confirmation reflect the supplied planning sheet directly.
+        <strong class="font-bold">Planning Note:</strong> All timings, durations, performer lineups, parallel arrangements, and entries marked <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">—</code>, <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">???</code>, or <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">TBD</code> reflect the updated <code class="px-1 py-0.5 bg-amber-100 rounded font-mono">Schedule_GT_V4.xlsx</code> workbook directly.
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 2: TASKS & OWNERS (11 TRACKS — ZERO SEARCH BARS)               -->
+    <!-- VIEW 2: TASKS & OWNERS (10 TRACKS — ZERO SEARCH BARS)               -->
     <!-- =================================================================== -->
     <section id="panel-tasks" class="print-show-all hidden mt-5">
       <div class="hidden print:block mb-3 mt-6">
-        <h2 class="text-lg font-extrabold text-navy-900">Tasks &amp; Owners Matrix (11 Tracks)</h2>
+        <h2 class="text-lg font-extrabold text-navy-900">Tasks &amp; Owners Matrix (10 Tracks)</h2>
       </div>
 
       <!-- Lightweight Coordinator Filter Strip -->
       <div class="no-print bg-white rounded-xl p-3.5 border border-slate-200/90 shadow-xs mb-4">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Filter by Coordinator (Lead or Support):</span>
-          <button type="button" id="clearCoordinatorBtn" onclick="filterCoordinator('all')" class="hidden text-xs font-bold text-navy-700 hover:underline cursor-pointer">Show All (11)</button>
+          <button type="button" id="clearCoordinatorBtn" onclick="filterCoordinator('all')" class="hidden text-xs font-bold text-navy-700 hover:underline cursor-pointer">Show All (10)</button>
         </div>
         <div id="coordinatorPills" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -318,7 +318,7 @@
 
   <script>
     // =========================================================================
-    // EXACT SCHEDULE DATA (ALL 20 SLOTS FROM WORKBOOK)
+    // EXACT SCHEDULE DATA (ALL 20 SLOTS FROM Schedule_GT_V4.xlsx - Sheet 'Plan')
     // =========================================================================
     const scheduleData = [
       // Phase 1: Morning & Professors
@@ -397,10 +397,10 @@
         venue: "Banquet Hall",
         parallel: "Impromptu singing",
         items: [
-          ["Jyoti", "Kahin Door Jab (parody) · 3 min"],
-          ["Monalisa", "Pyaar Karne Wale · 6 min"],
-          ["Pritam", "Khamoshiyaan · 6 min"],
-          ["Deb (Nu)", "Kaise Hua · 2 min"],
+          ["Jyoti", "Song : Kahin Door Jab (parody) · 3 min"],
+          ["Monalisa", "Song : Pyaar Karne Wale · 6 min"],
+          ["Pritam", "Song : Khamoshiyaan · 6 min"],
+          ["Deb (Nu)", "Song : Kaise Hua · 2 min"],
           ["Open", "Other impromptu songs/acts which are not planned"]
         ]
       },
@@ -419,18 +419,18 @@
         duration: "120 min",
         venue: "Banquet Hall",
         items: [
-          ["Moupali", "Boom Boom · 5 min"],
-          ["Dada", "Stand up: Dialects of Odisha · 5 min"],
-          ["Ruby", "Kaisi Paheli Zindagaani · 4 min"],
+          ["Moupali", "Song : Boom Boom · 5 min"],
+          ["Dada", "Stand up : Dialects of Odisha · 5 min"],
+          ["Ruby", "Song : Kaisi Paheli Zindagaani · 4 min"],
           ["Babi", "Shaayari · 5 min"],
-          ["Moupali, Raj", "Ek Hasina Thi · 8 min"],
+          ["Moupali, Raj", "Song : Ek Hasina Thi · 8 min"],
           ["???", "Activities · 40 min"],
-          ["Moupali, Deb", "Akele Hain Toh Kya Gham Hai · 6 min"],
+          ["Moupali, Deb", "Song : Akele Hain Toh Kya Gham Hai · 6 min"],
           ["Nayanansu", "Stand up · 5 min"],
-          ["Ruby, Raj", "Intehaan Ho Gayee · 9 min"],
-          ["???", "Other Acts? · 5 min"],
-          ["Moupali, Raj", "Zara Sa Jhoom Loon Mein · 4 min"],
-          ["Dance Troupe", "Dance: Medley · 20 min"]
+          ["Ruby, Raj", "Song : Intehaan Ho Gayee · 9 min"],
+          ["TBD", "Other Acts(TBD) · 5 min"],
+          ["Moupali, Raj", "Song : Zara Sa Jhoom Loon Mein · 4 min"],
+          ["Dance Troupe", "Dance : Medley · 20 min"]
         ]
       },
       {
@@ -458,13 +458,13 @@
         venue: "Open Space",
         marker: "EMCEE leaves",
         items: [
-          ["Raj", "Meri Umar ke Naujawanon · 5 min"],
-          ["Dada, Ashwini, Babi", "Conversational Act · 5 min"],
-          ["Monalisa, Jyoti", "Ko Mil Gaya · 7 min"],
-          ["???", "Other Acts · 5 min"],
-          ["Babi, Jyoti", "Naatu Naatu · 5 min"],
+          ["Raj", "Song : Meri Umar ke Naujawanon · 5 min"],
+          ["Dada, Ashwini, Babi", "Stand Up : Conversational Act · 5 min"],
+          ["Monalisa, Jyoti", "Song : Ko Mil Gaya · 7 min"],
+          ["TBD", "Other Acts(TBD) · 5 min"],
+          ["Babi, Jyoti", "Dance : Naatu Naatu · 5 min"],
           ["Babi", "Shaayari · 5 min"],
-          ["Organizers", "Dance: Lazy · 5 min"]
+          ["Organizers", "Dance : Lazy · 5 min"]
         ]
       },
       {
@@ -477,55 +477,50 @@
       {
         phase: "evening",
         time: "7:30 PM – 8:00 PM",
-        title: "DJ – Phase 1",
+        title: "DJ - Phase 1",
         duration: "30 min",
         venue: "Open Space"
       },
       {
         phase: "evening",
+        time: "8:00 PM onwards",
+        title: "Dinner",
+        duration: "—"
+      },
+      {
+        phase: "evening",
         time: "8:00 PM – 8:30 PM",
-        title: "Impromptu – Songs / Speech / standup comedy etc.",
+        title: "Impromtu-  Songs/Speech/standup comed etc",
         duration: "30 min"
       },
       {
         phase: "evening",
         time: "8:30 PM – 9:00 PM",
-        title: "DJ – Phase 2",
+        title: "DJ - Phase 2",
         duration: "30 min"
       },
       {
         phase: "evening",
         time: "9:00 PM – 9:30 PM",
-        title: "Impromptu – Songs / Speech / standup comedy etc.",
-        duration: "30 min",
-        flag: "Timing to confirm"
-      },
-      {
-        phase: "evening",
-        time: "8:00 PM onwards",
-        title: "Dinner",
-        duration: "—",
-        venue: "Banquet Hall",
-        parallel: "DJ",
-        flag: "Start time / end time to confirm"
+        title: "Impromtu-  Songs/Speech/standup comed etc",
+        duration: "30 min"
       }
     ];
 
     // =========================================================================
-    // EXACT TASKS & OWNERS DATA (ALL 11 TRACKS)
+    // EXACT TASKS & OWNERS DATA (ALL 10 TRACKS FROM Schedule_GT_V4.xlsx - Sheet 'Task')
     // =========================================================================
     const tasksData = [
-      { id: 1, title: "Student Registration and T-shirt Distribution", owner: "Jami", support: ["Papu Student"] },
+      { id: 1, title: "Student Registration and T-shirt Distribution", owner: "Sai Krishna", support: ["Papu Student"] },
       { id: 2, title: "Teacher Coordination and End-to-End Management", owner: "Papu Bhai", support: ["Jeetu CSE"] },
-      { id: 3, title: "Welcome Drinks, Tea and Coffee Arrangements", owner: "Rajiv", support: ["Amit CSE"] },
+      { id: 3, title: "Welcome Drinks, Tea and Coffee Arrangements", owner: "PD", support: ["Amit CSE"] },
       { id: 4, title: "Cake-Cutting Ceremony Coordination", owner: "Rajiv", support: ["Amit CSE"] },
-      { id: 5, title: "Mementos Procurement and Distribution", owner: "Sai CSE", support: ["Papu Student", "Amit CSE"] },
-      { id: 6, title: "Lunch Service Coordination and Post-Lunch Cleanup", owner: "Aswini", support: ["Dada", "Abhishek"] },
-      { id: 7, title: "Music System and DJ Setup", owner: "Babi", support: ["Rajiv"] },
-      { id: 8, title: "Music and Dance Programme Coordination", owner: "Neu", support: ["Raj"] },
-      { id: 9, title: "Evening Snacks Arrangements", owner: "Abhishek", support: ["Babi"] },
-      { id: 10, title: "Dinner Service and Guest Facilitation", owner: "Litu Electrical", support: ["Dada", "Aswini"] },
-      { id: 11, title: "Drinks Counter Setup and Management", owner: "Aswini", support: ["Rajiv", "Dada", "Abhishek"] }
+      { id: 5, title: "Mementos Procurement and Distribution", owner: "Papu Bhai", support: ["Babi & Sibhasis"] },
+      { id: 6, title: "Lunch Service Coordination and Post-Lunch Cleanup", owner: "Abhishek", support: ["Chand"] },
+      { id: 7, title: "Music System and DJ Setup", owner: "Jamie", support: ["Deb"] },
+      { id: 8, title: "Music and Dance Programme Coordination", owner: "Babi", support: ["Deb"] },
+      { id: 9, title: "Evening Snacks Arrangements", owner: "Jyoti", support: ["Nyananshu"] },
+      { id: 10, title: "Dinner Service and Guest Facilitation", owner: "Litu Electrical", support: ["Chand"] }
     ];
 
     // =========================================================================
@@ -604,7 +599,7 @@
       const setlistHtml = item.items
         ? `<div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             ${item.items.map(([performer, act]) => {
-              const isUnknown = performer.includes("???");
+              const isUnknown = performer.includes("???") || performer === "TBD";
               return `
                 <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs ${
                   isUnknown ? "bg-amber-50/90 border border-amber-200" : "bg-slate-50 border border-slate-100"
@@ -676,7 +671,7 @@
       });
       const sorted = ["all", ...Array.from(names).sort()];
       document.getElementById("coordinatorPills").innerHTML = sorted.map((name) => {
-        const label = name === "all" ? "All (11)" : name;
+        const label = name === "all" ? "All (10)" : name;
         const isCurrent = activeCoordinator === name;
         return `
           <button type="button" onclick="filterCoordinator('${esc(name)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
