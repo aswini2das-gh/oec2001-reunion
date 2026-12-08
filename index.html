@@ -3,29 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GT Reunion 2026 — Event Planning &amp; Task Sheet</title>
+  <title>OEC 2001 Batch Silver Jubilee | Event Master Schedule</title>
   <style>
     /* =========================================================================
        DESIGN TOKENS & RESET (ZERO EXTERNAL DEPENDENCIES / 100% OFFLINE READY)
        ========================================================================= */
     :root {
-      --navy-950: #0c192e;
-      --navy-900: #132643;
-      --navy-800: #254b78;
-      --navy-700: #37618d;
-      --gold-400: #d8a84e;
-      --gold-100: #fff8ea;
+      --navy-950: #091324;
+      --navy-900: #11223d;
+      --navy-800: #1d3a63;
+      --navy-700: #2c5282;
+      --gold-500: #c89328;
+      --gold-400: #dfb04a;
+      --gold-300: #f3d284;
+      --gold-100: #fffaf0;
       --gold-border: #edd7a6;
-      --bg-page: #f4f6fa;
+      --bg-page: #f1f5f9;
       --surface: #ffffff;
       --ink-900: #0f172a;
       --ink-700: #334155;
       --ink-500: #64748b;
       --line: #e2e8f0;
-      --line-soft: #eef2f6;
-      --radius-lg: 14px;
+      --line-soft: #f1f5f9;
+      --radius-xl: 16px;
+      --radius-lg: 13px;
       --radius-md: 10px;
-      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
     }
 
     *, *::before, *::after {
@@ -44,6 +49,8 @@
       display: flex;
       flex-direction: column;
       background-color: var(--bg-page);
+      background-image: radial-gradient(circle at 100% 0%, rgba(223, 176, 74, 0.06) 0%, transparent 45%),
+                        radial-gradient(circle at 0% 20%, rgba(29, 58, 99, 0.05) 0%, transparent 45%);
       color: var(--ink-900);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
@@ -62,38 +69,50 @@
     }
 
     /* =========================================================================
-       1. COMPACT RESPONSIVE HEADER BAR
+       1. HERO HEADER BAR
        ========================================================================= */
     .header-bar {
-      background: linear-gradient(125deg, #132643 0%, #254b78 65%, #37618d 100%);
+      background: linear-gradient(130deg, #0b182d 0%, #162e52 55%, #244878 100%);
       color: #ffffff;
       border-bottom: 3px solid var(--gold-400);
-      padding: 14px 0;
+      padding: 18px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 20%, rgba(223, 176, 74, 0.16) 0%, transparent 55%);
+      pointer-events: none;
     }
 
     .header-inner {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       min-width: 0;
       flex: 1;
     }
 
     .crest-badge {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #ffffff;
       padding: 2px;
-      border: 2px solid var(--gold-400);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      border: 2.5px solid var(--gold-400);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -115,97 +134,109 @@
     .event-meta {
       margin: 0;
       font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #f6d58e;
+      color: var(--gold-300);
       line-height: 1.35;
     }
 
     .screen-title {
-      margin: 2px 0 0;
-      font-size: clamp(16.5px, 2.4vw, 21px);
-      font-weight: 700;
+      margin: 3px 0 2px;
+      font-size: clamp(18px, 2.6vw, 24px);
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
-      line-height: 1.25;
-      word-wrap: break-word;
+      line-height: 1.2;
+    }
+
+    .event-tagline {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.35;
     }
 
     .print-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 8px 13px;
+      gap: 7px;
+      min-height: 40px;
+      padding: 9px 15px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(243, 210, 132, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
       color: #ffffff;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .print-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold-300);
+      transform: translateY(-1px);
     }
 
     .print-btn svg {
-      width: 15px;
-      height: 15px;
-      color: #f6d58e;
+      width: 16px;
+      height: 16px;
+      color: var(--gold-300);
       flex-shrink: 0;
     }
 
     /* =========================================================================
-       2. SLIM 3-CARD KPI STRIP
+       2. KPI OVERVIEW STRIP (4 CARDS)
        ========================================================================= */
     .main-wrap {
       flex: 1;
-      padding-top: 16px;
-      padding-bottom: 48px;
+      padding-top: 18px;
+      padding-bottom: 52px;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
       box-shadow: var(--shadow-xs);
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-align: left;
       font-family: inherit;
       color: inherit;
       width: 100%;
       min-width: 0;
+      transition: all 0.18s ease;
     }
 
     button.kpi-card {
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.1s ease;
     }
 
     button.kpi-card:hover {
-      border-color: #94a3b8;
+      border-color: var(--navy-700);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
     }
 
     .kpi-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -213,10 +244,11 @@
     }
 
     .kpi-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
     }
 
+    .kpi-icon.gold { background: #fef3c7; color: #b45309; }
     .kpi-icon.blue { background: #eff6ff; color: #1d4ed8; }
     .kpi-icon.indigo { background: #eef2ff; color: #4338ca; }
     .kpi-icon.emerald { background: #ecfdf5; color: #047857; }
@@ -227,7 +259,7 @@
     }
 
     .kpi-value {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--navy-900);
       line-height: 1.2;
@@ -241,54 +273,156 @@
       font-size: 12px;
       color: var(--ink-500);
       line-height: 1.3;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     /* =========================================================================
-       3. TOUCH-FRIENDLY TAB BAR
+       3. NAVIGATION & FILTER BAR
        ========================================================================= */
+    .controls-wrap {
+      margin-top: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .tab-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
     }
 
     .tab-btn {
-      min-height: 44px;
-      padding: 10px 18px;
+      min-height: 42px;
+      padding: 9px 17px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink-700);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
+      gap: 7px;
+      transition: all 0.16s ease;
     }
 
     .tab-btn:hover {
       background: #f8fafc;
+      border-color: #cbd5e1;
     }
 
     .tab-btn.active {
       background: var(--navy-900);
       border-color: var(--navy-900);
       color: #ffffff;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(243, 210, 132, 0.22);
+      color: var(--gold-300);
+    }
+
+    /* Interactive Filters (Schedule Panel) */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--ink-500);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 12px 7px 33px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12);
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-700);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .filter-chip.active {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #ffffff;
     }
 
     .panel {
       display: none;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
     .panel.active {
@@ -296,46 +430,67 @@
     }
 
     /* =========================================================================
-       4. EVENT SCHEDULE PANEL (20 SLOTS)
+       4. EVENT MASTER SCHEDULE PANEL (3 SESSIONS / 23 ITEMS)
        ========================================================================= */
-    .day-divider {
+    .session-block {
+      margin-bottom: 28px;
+    }
+
+    .session-banner {
+      background: linear-gradient(90deg, #11223d 0%, #1e3b66 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-left: 4px solid var(--gold-400);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .session-banner-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 22px 0 12px;
+      flex-wrap: wrap;
     }
 
-    .day-divider:first-child {
-      margin-top: 4px;
-    }
-
-    .day-divider-title {
-      font-size: 12px;
+    .session-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(243, 210, 132, 0.2);
+      color: var(--gold-300);
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy-800);
-      white-space: nowrap;
     }
 
-    .day-divider-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-500);
-      white-space: nowrap;
+    .session-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
     }
 
-    .day-divider-line {
-      height: 1px;
-      background: #cbd5e1;
-      flex: 1;
-      min-width: 16px;
+    .session-time-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .timeline-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .event-card {
@@ -348,6 +503,19 @@
       grid-template-columns: 155px 1fr;
       gap: 16px;
       align-items: start;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .event-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Milestone / EMCEE cue card styling */
+    .event-card.milestone {
+      background: linear-gradient(135deg, #fffdf7 0%, #fff8e7 100%);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold-500);
     }
 
     .event-time-col {
@@ -359,6 +527,10 @@
       gap: 6px;
     }
 
+    .event-card.milestone .event-time-col {
+      border-right-color: rgba(200, 147, 40, 0.22);
+    }
+
     .event-time {
       font-size: 13.5px;
       font-weight: 800;
@@ -367,8 +539,13 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .event-card.milestone .event-time {
+      color: #92400e;
+    }
+
     .dur-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
       border-radius: 6px;
       background: #f1f5f9;
@@ -378,8 +555,20 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .dur-badge.cue {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     .event-body {
       min-width: 0;
+    }
+
+    .event-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .event-title {
@@ -387,26 +576,37 @@
       font-size: 15.5px;
       font-weight: 700;
       color: var(--ink-900);
-      line-height: 1.35;
+      line-height: 1.38;
       word-wrap: break-word;
+    }
+
+    .event-card.milestone .event-title {
+      color: #78350f;
     }
 
     .pill-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 9px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      gap: 5px;
+      padding: 3.5px 10px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
       line-height: 1.3;
+    }
+
+    .pill svg {
+      width: 12.5px;
+      height: 12.5px;
+      flex-shrink: 0;
     }
 
     .pill.venue-banquet {
@@ -421,98 +621,92 @@
       border: 1px solid #99f6e4;
     }
 
+    .pill.venue-dinner {
+      background: #fdf2f8;
+      color: #9d174d;
+      border: 1px solid #fbcfe8;
+    }
+
     .pill.parallel {
       background: #fffbeb;
       color: #92400e;
       border: 1px solid #fde68a;
     }
 
-    .emcee-badge {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 9px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--navy-900);
-      color: #f6d58e;
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-500);
     }
 
-    .emcee-badge.exit {
-      background: #334155;
-      color: #f8fafc;
-    }
-
-    .setlist-grid {
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-soft);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
-
-    .setlist-item {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #edf2f7;
-      font-size: 12.5px;
-      line-height: 1.35;
-    }
-
-    .setlist-item.tbd {
-      background: #fffbeb;
-      border-color: #fde68a;
-    }
-
-    .performer-name {
-      font-weight: 700;
-      color: var(--navy-900);
-      flex-shrink: 0;
-    }
-
-    .setlist-item.tbd .performer-name {
-      color: #92400e;
-    }
-
-    .act-detail {
-      color: var(--ink-700);
-      text-align: right;
-      word-break: break-word;
+    .empty-state strong {
+      display: block;
+      color: var(--ink-900);
+      font-size: 15px;
+      margin-bottom: 4px;
     }
 
     /* =========================================================================
-       5. TASKS & OWNERS PANEL (10 TRACKS)
+       5. COORDINATION NOTES PANEL (8 ITEMS FROM SHEET 2)
        ========================================================================= */
-    .tasks-grid {
+    .notes-intro {
+      background: linear-gradient(135deg, #11223d 0%, #1e3b66 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .notes-intro h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .notes-intro p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .notes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 13px;
     }
 
-    .task-card {
+    .note-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-xs);
       display: flex;
       align-items: flex-start;
-      gap: 13px;
+      gap: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .task-num {
+    .note-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-num {
       width: 34px;
       height: 34px;
       border-radius: 10px;
       background: var(--navy-900);
-      color: #f6d58e;
+      color: var(--gold-300);
       font-size: 12.5px;
       font-weight: 800;
       display: flex;
@@ -522,83 +716,180 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .task-content {
+    .note-body {
       flex: 1;
       min-width: 0;
     }
 
-    .task-title {
+    .note-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--ink-900);
+      color: var(--navy-900);
       line-height: 1.35;
     }
 
-    .task-roles {
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .note-desc {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-700);
+      line-height: 1.5;
     }
 
-    .role-row {
+
+    /* =========================================================================
+       6. TASK OWNERSHIP PANEL (HIGH-LEVEL TASKS #1–#22 FROM SCHEDULE_GT_V4)
+       ========================================================================= */
+    .ownership-intro {
+      background: linear-gradient(135deg, #11223d 0%, #1e3b66 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--gold-400);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .role-label {
-      font-size: 10.5px;
-      font-weight: 700;
+    .ownership-intro h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .ownership-intro p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .ownership-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .owner-select {
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      min-width: 220px;
+    }
+
+    .owner-select:focus {
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12);
+    }
+
+    .ownership-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow-x: auto;
+    }
+
+    .ownership-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .ownership-table thead th {
+      background: #f8fafc;
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--ink-500);
-      flex-shrink: 0;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .ownership-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+      color: var(--ink-700);
+    }
+
+    .ownership-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ownership-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .task-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--navy-900);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
     .owner-pill {
-      padding: 3px 10px;
-      border-radius: 7px;
-      background: #eef2ff;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
       color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
       font-weight: 700;
-      text-align: right;
     }
 
     .support-pill {
+      display: inline-flex;
+      align-items: center;
       padding: 3px 9px;
-      border-radius: 7px;
+      border-radius: 999px;
       background: #f1f5f9;
-      color: var(--ink-700);
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
       font-weight: 600;
-      text-align: right;
+    }
+
+    .unassigned-muted {
+      color: var(--ink-500);
+      font-style: italic;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 768px) {
+      .owner-select {
+        width: 100%;
+      }
     }
 
     /* =========================================================================
-       NOTES & FOOTER
+       FOOTER
        ========================================================================= */
-    .info-note {
-      margin-top: 20px;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: var(--gold-100);
-      border: 1px solid var(--gold-border);
-      color: #78350f;
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    .info-note.neutral {
-      background: #eef2f6;
-      border-color: #cbd5e1;
-      color: var(--ink-700);
-    }
-
     .site-footer {
       border-top: 1px solid var(--line);
       background: var(--surface);
@@ -622,19 +913,21 @@
     }
 
     /* =========================================================================
-       MOBILE & TABLET RESPONSIVE MEDIA QUERIES (<= 768px & <= 480px)
+       RESPONSIVE BREAKPOINTS (<= 900px, <= 768px & <= 480px)
        ========================================================================= */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 768px) {
       .container {
         padding-left: 14px;
         padding-right: 14px;
       }
 
-      .tasks-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .setlist-grid {
+      .notes-grid {
         grid-template-columns: 1fr;
       }
 
@@ -653,11 +946,20 @@
         padding-right: 0;
         padding-bottom: 8px;
       }
+
+      .controls-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+      }
     }
 
     @media (max-width: 480px) {
       .header-bar {
-        padding: 11px 0;
+        padding: 13px 0;
       }
 
       .header-inner {
@@ -665,25 +967,29 @@
       }
 
       .brand-group {
-        gap: 10px;
+        gap: 11px;
       }
 
       .crest-badge {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
       }
 
       .event-meta {
         font-size: 10px;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
       }
 
       .screen-title {
-        font-size: 15.5px;
+        font-size: 16.5px;
+      }
+
+      .event-tagline {
+        font-size: 11.5px;
       }
 
       .print-btn {
-        padding: 7px 9px;
+        padding: 8px 10px;
         min-height: 36px;
       }
 
@@ -691,68 +997,37 @@
         display: none;
       }
 
-      /* Compact 3-column horizontal KPI strip above the fold */
       .kpi-grid {
-        gap: 7px;
+        gap: 8px;
       }
 
       .kpi-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding: 9px 10px;
-        border-radius: 10px;
+        padding: 10px 11px;
+        gap: 9px;
       }
 
       .kpi-icon {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-      }
-
-      .kpi-icon svg {
-        width: 14px;
-        height: 14px;
-      }
-
-      .kpi-text {
-        width: 100%;
+        width: 30px;
+        height: 30px;
       }
 
       .kpi-value {
-        font-size: 14px;
+        font-size: 14.5px;
       }
 
       .kpi-label {
-        font-size: 10.5px;
-        white-space: normal;
-        line-height: 1.2;
+        font-size: 11px;
       }
 
-      /* Full-width equal touch-friendly tabs */
       .tab-bar {
-        gap: 8px;
+        width: 100%;
       }
 
       .tab-btn {
         flex: 1;
-        padding: 10px 8px;
+        justify-content: center;
+        padding: 9px 10px;
         font-size: 13px;
-      }
-
-      .day-divider {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .setlist-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-      }
-
-      .act-detail {
-        text-align: left;
       }
     }
 
@@ -764,18 +1039,18 @@
         background: #ffffff;
         color: #000000;
       }
-      .header-bar {
-        background: #132643 !important;
+      .header-bar, .session-banner, .notes-intro {
+        background: #11223d !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .print-btn, .tab-bar {
+      .print-btn, .controls-wrap {
         display: none !important;
       }
       .panel {
         display: block !important;
       }
-      .event-card, .task-card {
+      .event-card, .note-card, .session-block {
         break-inside: avoid;
         box-shadow: none;
       }
@@ -784,7 +1059,7 @@
 </head>
 <body>
 
-  <!-- 1. COMPACT RESPONSIVE HEADER BAR WITH OEC 25-YEAR CREST MEDALLION -->
+  <!-- 1. HERO HEADER BAR WITH OEC 25-YEAR CREST MEDALLION -->
   <header class="header-bar">
     <div class="container header-inner">
       <div class="brand-group">
@@ -854,16 +1129,17 @@
         </div>
 
         <div class="title-stack">
-          <p class="event-meta">OEC 2001 Batch &bull; 25-Year Silver Jubilee &bull; Saturday, 19 December 2026</p>
-          <h1 class="screen-title">GT Reunion 2026 &mdash; Event Planning &amp; Task Sheet</h1>
+          <p class="event-meta">Event Master Schedule &bull; 19 December 2026 &bull; Bhubaneswar</p>
+          <h1 class="screen-title">OEC 2001 Batch Silver Jubilee</h1>
+          <p class="event-tagline">One Batch. One Legacy. One Unforgettable Celebration.</p>
         </div>
       </div>
 
-      <button type="button" class="print-btn" onclick="window.print()" aria-label="Print Event Planning Sheet">
+      <button type="button" class="print-btn" onclick="window.print()" aria-label="Print Event Master Schedule">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
         </svg>
-        <span class="btn-label">Print Sheet</span>
+        <span class="btn-label">Print Schedule</span>
       </button>
     </div>
   </header>
@@ -871,64 +1147,50 @@
   <!-- MAIN WORKSPACE -->
   <main class="container main-wrap">
 
-    <!-- 2. SLIM 3-CARD KPI STRIP -->
-    <section class="kpi-grid" aria-label="Event Overview">
-      <div class="kpi-card">
-        <div class="kpi-icon blue">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-        <div class="kpi-text">
-          <div class="kpi-value">10:00 AM</div>
-          <div class="kpi-label">Programme Kickoff</div>
-        </div>
-      </div>
+    <!-- 3. NAVIGATION TABS & INTERACTIVE FILTER TOOLBAR -->
+    <div class="controls-wrap">
+      <nav class="tab-bar" aria-label="Schedule Views">
+        <button type="button" id="tab-schedule" class="tab-btn active" onclick="switchTab('schedule')">
+          Event Master Schedule <span class="tab-count">23</span>
+        </button>
+        <button type="button" id="tab-ownership" class="tab-btn" onclick="switchTab('ownership')">
+          Task Ownership <span class="tab-count">12</span>
+        </button>
+      </nav>
 
-      <button type="button" class="kpi-card" onclick="switchTab('schedule')">
-        <div class="kpi-icon indigo">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-          </svg>
-        </div>
-        <div class="kpi-text">
-          <div class="kpi-value">20 Slots</div>
-          <div class="kpi-label">Scheduled Activities</div>
-        </div>
-      </button>
 
-      <button type="button" class="kpi-card" onclick="switchTab('tasks')">
-        <div class="kpi-icon emerald">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </div>
-        <div class="kpi-text">
-          <div class="kpi-value">10 Tracks</div>
-          <div class="kpi-label">Task Ownership Areas</div>
-        </div>
-      </button>
-    </section>
+    </div>
 
-    <!-- 3. TAB NAVIGATION -->
-    <nav class="tab-bar" aria-label="Planning Views">
-      <button type="button" id="tab-schedule" class="tab-btn active" onclick="switchTab('schedule')">Event Schedule (20)</button>
-      <button type="button" id="tab-tasks" class="tab-btn" onclick="switchTab('tasks')">Tasks &amp; Owners (10)</button>
-    </nav>
-
-    <!-- 4. EVENT SCHEDULE PANEL (20 SLOTS FROM Schedule_GT_V4.xlsx) -->
-    <section id="panel-schedule" class="panel active" aria-label="Event Schedule">
+    <!-- 4. EVENT MASTER SCHEDULE PANEL -->
+    <section id="panel-schedule" class="panel active" aria-label="Event Master Schedule">
       <div id="scheduleContainer"></div>
-      <div class="info-note">
-        <strong>Planning Note:</strong> All timings, durations, performer lineups, parallel arrangements, and entries marked <code>&mdash;</code>, <code>???</code>, or <code>TBD</code> reflect the <code>Schedule_GT_V4.xlsx</code> workbook directly.
-      </div>
     </section>
 
-    <!-- 5. TASKS & OWNERS PANEL (10 TRACKS FROM Schedule_GT_V4.xlsx) -->
-    <section id="panel-tasks" class="panel" aria-label="Tasks and Owners">
-      <div id="tasksContainer" class="tasks-grid"></div>
-      <div class="info-note neutral">
-        <strong>Ownership Principle:</strong> Each numbered track designates one primary <strong>Owner</strong> as the single point of coordination, supported on-ground by the named <strong>Supporting Team</strong>.
+    <!-- 5B. TASK OWNERSHIP PANEL -->
+    <section id="panel-ownership" class="panel" aria-label="Task Ownership">
+      <div class="ownership-intro">
+        <div>
+          <h2>High-Level Task Ownership &amp; Support Matrix</h2>
+          <p>Assigned task owners and supporting teams across the reunion (12 tasks).</p>
+        </div>
+      </div>
+      <div class="ownership-toolbar">
+        <select id="ownerFilter" class="owner-select" aria-label="Filter by Owner or Support Member" onchange="handleOwnerFilter(this.value)">
+          <option value="">All Owners &amp; Support Members</option>
+        </select>
+      </div>
+      <div class="ownership-table-wrap">
+        <table class="ownership-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>High-Level Activity</th>
+              <th>Owner / Back Up</th>
+              <th>Support Members</th>
+            </tr>
+          </thead>
+          <tbody id="ownershipBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -937,215 +1199,208 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">Orissa Engineering College (Estd. 1986) &bull; 2001 Batch 25-Year Silver Jubilee Reunion</span>
-      <span>Saturday, 19 December 2026 &bull; Bhubaneswar</span>
+      <span class="footer-brand">OEC 2001 Batch Silver Jubilee &bull; Orissa Engineering College (Estd. 1986)</span>
+      <span>19 December 2026 &bull; One Batch. One Legacy. One Unforgettable Celebration.</span>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // EXACT 20 SCHEDULE SLOTS FROM Schedule_GT_V4.xlsx (Sheet: Plan)
+    // MASTER SCHEDULE DATA (FROM 2001_GT_25_Year_Reunion_Event_Master_Schedule.xlsx)
     // =========================================================================
-    const scheduleSlots = [
-      // Slots 1-10: Morning & Afternoon
+    const sessionsData = [
       {
-        group: "morning",
-        time: "10:00 AM – 11:00 AM",
-        title: "Registration and T-Shirt collection",
-        duration: "60 min",
-        venue: "Banquet Hall",
-        parallel: "Tea / Coffee / Parle G"
-      },
-      {
-        group: "morning",
-        time: "10:30 AM – 11:00 AM",
-        title: "Professors arrive",
-        duration: "30 min",
-        venue: "Banquet Hall",
-        parallel: "Tea / Coffee / Parle G"
-      },
-      {
-        group: "morning",
-        time: "11:00 AM – 11:15 AM",
-        title: "Inviting Professors on stage, introduction and seating",
-        duration: "15 min",
-        venue: "Banquet Hall",
-        marker: "EMCEE takes control"
-      },
-      {
-        group: "morning",
-        time: "11:15 AM – 11:30 AM",
-        title: "Lighting of the Lamp and Remembrance",
-        duration: "15 min",
-        venue: "Banquet Hall"
-      },
-      {
-        group: "morning",
-        time: "11:30 AM – 12:15 PM",
-        title: "Speech by Professors",
-        duration: "15 min",
-        venue: "Banquet Hall"
-      },
-      {
-        group: "morning",
-        time: "12:15 PM – 1:00 PM",
-        title: "Handing over mementos by Professors and individual intro",
-        duration: "45 min",
-        venue: "Banquet Hall"
-      },
-      {
-        group: "morning",
-        time: "1:00 PM – 1:15 PM",
-        title: "Felicitation of Professors",
-        duration: "15 min",
-        venue: "Banquet Hall",
-        parallel: "Lunch arrangements"
-      },
-      {
-        group: "morning",
-        time: "1:15 PM – 1:30 PM",
-        title: "Songs",
-        duration: "15 min",
-        venue: "Banquet Hall",
+        id: "session1",
+        badge: "Session 1",
+        title: "WELCOME & FORMAL INAUGURATION",
+        timeRange: "10:00 AM – 1:15 PM",
         items: [
-          ["Jyoti", "Mun Paradesi Chadhei · 4 min"],
-          ["Monalisa, Pritam", "Bin Tere Sanam · 6 min"],
-          ["Deb (Nu)", "Bahat Khubsoorat Ho · 5 min"]
+          {
+            time: "10:00–11:00",
+            duration: "60 min",
+            activity: "Welcome & Registration of Alumni, T-Shirt Collection",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "10:30–11:00",
+            duration: "30 min",
+            activity: "Arrival & Warm Welcome of Professors",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "11:00",
+            duration: "—",
+            activity: "EMCEE Takes Charge – Formal Programme Begins",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall",
+            isMilestone: true
+          },
+          {
+            time: "11:00–11:15",
+            duration: "15 min",
+            activity: "Welcoming Professors on Stage, Their Introduction & Seating",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "11:15–11:25",
+            duration: "10 min",
+            activity: "Traditional Lamp Lighting & Paying Tribute in Remembrance",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "11:25–11:30",
+            duration: "5 min",
+            activity: "Welcome Speech & Opening Words",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "11:30–12:15",
+            duration: "45 min",
+            activity: "Sharing of Memories, Experiences & Messages by Professors",
+            parallel: "Welcome Refreshments – Tea, Coffee & Cookies",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "12:15–13:00",
+            duration: "45 min",
+            activity: "Distribution of Mementos to Reunion Members by Professors",
+            parallel: "Lunch Preparation & Service Arrangements",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "13:00–13:15",
+            duration: "15 min",
+            activity: "Honouring Professors & Expressing Our Gratitude",
+            parallel: "Final Lunch Preparation & Service Readiness",
+            venue: "Banquet Hall"
+          }
         ]
       },
       {
-        group: "morning",
-        time: "1:30 PM – 3:00 PM",
-        title: "Lunch",
-        duration: "90 min",
-        venue: "Banquet Hall",
-        parallel: "Impromptu singing",
+        id: "session2",
+        badge: "Session 2",
+        title: "LUNCH & CULTURAL CELEBRATIONS",
+        timeRange: "1:15 PM – 6:00 PM",
         items: [
-          ["Jyoti", "Song : Kahin Door Jab (parody) · 3 min"],
-          ["Monalisa", "Song : Pyaar Karne Wale · 6 min"],
-          ["Pritam", "Song : Khamoshiyaan · 6 min"],
-          ["Deb (Nu)", "Song : Kaise Hua · 2 min"],
-          ["Open", "Other impromptu songs/acts which are not planned"]
+          {
+            time: "13:15–13:30",
+            duration: "15 min",
+            activity: "Musical Welcome & Kick-off to the Celebrations & Farewell to Professors",
+            parallel: "—",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "13:30–15:00",
+            duration: "90 min",
+            activity: "Lunch, Catching Up & Reconnecting with Batchmates",
+            parallel: "Impromptu Shayari, Acts, Speeches, Dance & Songs",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "15:00–15:30",
+            duration: "30 min",
+            activity: "Batch Group Photos & Cake Cutting",
+            parallel: "Cleaning & Venue Reconfiguration",
+            venue: "Open Space"
+          },
+          {
+            time: "15:30–17:30",
+            duration: "120 min",
+            activity: "Fun-Filled Cultural Programme –   Games & Group Activities, Stand-up Comedy, speeches, etc",
+            parallel: "—",
+            venue: "Banquet Hall"
+          },
+          {
+            time: "17:30–18:00",
+            duration: "30 min",
+            activity: "Evening Tea, Coffee & Snacks",
+            parallel: "Impromptu Shayari, Acts, Speeches, Dance & Songs",
+            venue: "Banquet Hall"
+          }
         ]
       },
       {
-        group: "morning",
-        time: "3:00 PM – 3:30 PM",
-        title: "Photo Booth / Chit Chat / Networking",
-        duration: "30 min",
-        venue: "Open Space",
-        parallel: "Cleaning / rearranging"
-      },
-
-      // Slots 11-20: Evening Gala & Dinner
-      {
-        group: "evening",
-        time: "3:30 PM – 5:30 PM",
-        title: "Songs / Stand Up / Dance",
-        duration: "120 min",
-        venue: "Banquet Hall",
+        id: "session3",
+        badge: "Session 3",
+        title: "MUSIC, ENTERTAINMENT & GRAND CELEBRATION",
+        timeRange: "6:00 PM ONWARDS",
         items: [
-          ["Moupali", "Song : Boom Boom · 5 min"],
-          ["Dada", "Stand up : Dialects of Odisha · 5 min"],
-          ["Ruby", "Song : Kaisi Paheli Zindagaani · 4 min"],
-          ["Babi", "Shaayari · 5 min"],
-          ["Moupali, Raj", "Song : Ek Hasina Thi · 8 min"],
-          ["???", "Activities · 40 min"],
-          ["Moupali, Deb", "Song : Akele Hain Toh Kya Gham Hai · 6 min"],
-          ["Nayanansu", "Stand up · 5 min"],
-          ["Ruby, Raj", "Song : Intehaan Ho Gayee · 9 min"],
-          ["TBD", "Other Acts(TBD) · 5 min"],
-          ["Moupali, Raj", "Song : Zara Sa Jhoom Loon Mein · 4 min"],
-          ["Dance Troupe", "Dance : Medley · 20 min"]
+          {
+            time: "18:00–18:30",
+            duration: "30 min",
+            activity: "Light DJ Music & Fun Interactive Activities",
+            parallel: "—",
+            venue: "Open Space"
+          },
+          {
+            time: "18:30–19:15",
+            duration: "45 min",
+            activity: "Open Stage for Songs, Shayari & Dance",
+            parallel: "—",
+            venue: "Open Space"
+          },
+          {
+            time: "19:15",
+            duration: "—",
+            activity: "EMCEE Wraps Up the Formal Hosting Session",
+            parallel: "—",
+            venue: "Open Space",
+            isMilestone: true
+          },
+          {
+            time: "19:15–19:30",
+            duration: "15 min",
+            activity: "Short Break & Transition to Evening Celebrations",
+            parallel: "—",
+            venue: "Open Space"
+          },
+          {
+            time: "19:30–20:00",
+            duration: "30 min",
+            activity: "DJ Party – Phase 1",
+            parallel: "—",
+            venue: "Open Space"
+          },
+          {
+            time: "20:00 onwards",
+            duration: "—",
+            activity: "Dinner & More Time to Catch Up with Batchmates",
+            parallel: "Impromptu Acts, Speeches , Shayre & Songs",
+            venue: "Banquet Hall / Dinner Area"
+          },
+          {
+            time: "20:30–21:00",
+            duration: "30 min",
+            activity: "DJ Party – Phase 2",
+            parallel: "—",
+            venue: "Open Space"
+          },
+          {
+            time: "21:00–21:30",
+            duration: "30 min",
+            activity: "Evening Get-together Around the Bonfire",
+            parallel: "Impromptu Acts, Speeches , Shayre & Songs",
+            venue: "Open Space"
+          },
+          {
+            time: "21:30 onwards",
+            duration: "—",
+            activity: "Music, Bonfire & Celebrating Together Until We Call It a Day!",
+            parallel: "—",
+            venue: "Open Space",
+            isMilestone: true
+          }
         ]
-      },
-      {
-        group: "evening",
-        time: "5:30 PM – 6:00 PM",
-        title: "Tea / Coffee / Snacks",
-        duration: "30 min",
-        venue: "Banquet Hall",
-        parallel: "Impromptu singing"
-      },
-      {
-        group: "evening",
-        time: "6:00 PM – 6:30 PM",
-        title: "Light DJ / Music based activities",
-        duration: "30 min",
-        venue: "Open Space"
-      },
-      {
-        group: "evening",
-        time: "6:30 PM – 7:15 PM",
-        title: "Songs / Shaayari / Dance",
-        duration: "45 min",
-        venue: "Open Space",
-        marker: "EMCEE leaves",
-        items: [
-          ["Raj", "Song : Meri Umar ke Naujawanon · 5 min"],
-          ["Dada, Ashwini, Babi", "Stand Up : Conversational Act · 5 min"],
-          ["Monalisa, Jyoti", "Song : Ko Mil Gaya · 7 min"],
-          ["TBD", "Other Acts(TBD) · 5 min"],
-          ["Babi, Jyoti", "Dance : Naatu Naatu · 5 min"],
-          ["Babi", "Shaayari · 5 min"],
-          ["Organizers", "Dance : Lazy · 5 min"]
-        ]
-      },
-      {
-        group: "evening",
-        time: "7:15 PM – 7:30 PM",
-        title: "Buffer",
-        duration: "15 min",
-        venue: "Open Space"
-      },
-      {
-        group: "evening",
-        time: "7:30 PM – 8:00 PM",
-        title: "DJ - Phase 1",
-        duration: "30 min",
-        venue: "Open Space"
-      },
-      {
-        group: "evening",
-        time: "8:00 PM onwards",
-        title: "Dinner",
-        duration: "—"
-      },
-      {
-        group: "evening",
-        time: "8:00 PM – 8:30 PM",
-        title: "Impromtu-  Songs/Speech/standup comed etc",
-        duration: "30 min"
-      },
-      {
-        group: "evening",
-        time: "8:30 PM – 9:00 PM",
-        title: "DJ - Phase 2",
-        duration: "30 min"
-      },
-      {
-        group: "evening",
-        time: "9:00 PM – 9:30 PM",
-        title: "Impromtu-  Songs/Speech/standup comed etc",
-        duration: "30 min"
       }
     ];
 
-    // =========================================================================
-    // EXACT 10 TASK TRACKS FROM Schedule_GT_V4.xlsx (Sheet: Task)
-    // =========================================================================
-    const taskTracks = [
-      { id: "01", title: "Student Registration and T-shirt Distribution", owner: "Sai Krishna", support: "Papu Student" },
-      { id: "02", title: "Teacher Coordination and End-to-End Management", owner: "Papu Bhai", support: "Jeetu CSE" },
-      { id: "03", title: "Welcome Drinks, Tea and Coffee Arrangements", owner: "PD", support: "Amit CSE" },
-      { id: "04", title: "Cake-Cutting Ceremony Coordination", owner: "Rajiv", support: "Amit CSE" },
-      { id: "05", title: "Mementos Procurement and Distribution", owner: "Papu Bhai", support: "Babi & Sibhasis" },
-      { id: "06", title: "Lunch Service Coordination and Post-Lunch Cleanup", owner: "Abhishek", support: "Chand" },
-      { id: "07", title: "Music System and DJ Setup", owner: "Jamie", support: "Deb" },
-      { id: "08", title: "Music and Dance Programme Coordination", owner: "Babi", support: "Deb" },
-      { id: "09", title: "Evening Snacks Arrangements", owner: "Jyoti", support: "Nyananshu" },
-      { id: "10", title: "Dinner Service and Guest Facilitation", owner: "Litu Electrical", support: "Chand" }
-    ];
+    let activeFilter = "all";
+    let searchQuery = "";
 
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, function (ch) {
@@ -1153,107 +1408,215 @@
       });
     }
 
-    function renderScheduleCard(slot) {
-      const venueHtml = slot.venue
-        ? `<span class="pill ${slot.venue === "Banquet Hall" ? "venue-banquet" : "venue-open"}">${escapeHtml(slot.venue)}</span>`
-        : "";
+    function getVenueClass(venue) {
+      const v = venue.toLowerCase();
+      if (v.includes("dinner")) return "venue-dinner";
+      if (v.includes("open")) return "venue-open";
+      return "venue-banquet";
+    }
 
-      const parallelHtml = slot.parallel
-        ? `<span class="pill parallel">Parallel: ${escapeHtml(slot.parallel)}</span>`
-        : "";
+    function renderEventCard(item) {
+      const hasParallel = item.parallel && item.parallel !== "—";
+      const hasDuration = item.duration && item.duration !== "—";
+      const venueClass = getVenueClass(item.venue);
 
-      const pillsBlock = (venueHtml || parallelHtml)
-        ? `<div class="pill-row">${venueHtml}${parallelHtml}</div>`
-        : "";
+      const durBadge = hasDuration
+        ? `<span class="dur-badge">${escapeHtml(item.duration)}</span>`
+        : `<span class="dur-badge cue">${item.isMilestone ? "Milestone" : "Open End"}</span>`;
 
-      const markerHtml = slot.marker
-        ? `<div class="emcee-badge ${slot.marker.includes("leaves") ? "exit" : ""}">${escapeHtml(slot.marker)}</div>`
-        : "";
-
-      const setlistHtml = slot.items
-        ? `<div class="setlist-grid">
-            ${slot.items.map(function (entry) {
-              const isTbd = entry[0].includes("???") || entry[0] === "TBD";
-              return `
-                <div class="setlist-item ${isTbd ? "tbd" : ""}">
-                  <span class="performer-name">${escapeHtml(entry[0])}</span>
-                  <span class="act-detail">${escapeHtml(entry[1])}</span>
-                </div>`;
-            }).join("")}
-          </div>`
+      const parallelPill = hasParallel
+        ? `<span class="pill parallel">
+             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+             </svg>
+             Parallel: ${escapeHtml(item.parallel)}
+           </span>`
         : "";
 
       return `
-        <article class="event-card">
+        <article class="event-card ${item.isMilestone ? "milestone" : ""}">
           <div class="event-time-col">
-            <span class="event-time">${escapeHtml(slot.time)}</span>
-            <span class="dur-badge">${escapeHtml(slot.duration)}</span>
+            <span class="event-time">${escapeHtml(item.time)}</span>
+            ${durBadge}
           </div>
           <div class="event-body">
-            <h2 class="event-title">${escapeHtml(slot.title)}</h2>
-            ${pillsBlock}
-            ${setlistHtml}
-            ${markerHtml}
+            <h3 class="event-title">${escapeHtml(item.activity)}</h3>
+            <div class="pill-row">
+              <span class="pill ${venueClass}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                ${escapeHtml(item.venue)}
+              </span>
+              ${parallelPill}
+            </div>
           </div>
         </article>`;
     }
 
-    function renderSchedule() {
-      const morningSlots = scheduleSlots.filter(function (s) { return s.group === "morning"; });
-      const eveningSlots = scheduleSlots.filter(function (s) { return s.group === "evening"; });
+    function matchesFilters(sessionId, item) {
+      if (activeFilter === "session1" && sessionId !== "session1") return false;
+      if (activeFilter === "session2" && sessionId !== "session2") return false;
+      if (activeFilter === "session3" && sessionId !== "session3") return false;
+      if (activeFilter === "banquet" && !item.venue.toLowerCase().includes("banquet")) return false;
+      if (activeFilter === "openspace" && !item.venue.toLowerCase().includes("open space")) return false;
 
-      document.getElementById("scheduleContainer").innerHTML = `
-        <div class="day-divider">
-          <span class="day-divider-title">Morning &amp; Afternoon</span>
-          <span class="day-divider-sub">10:00 AM &ndash; 3:30 PM</span>
-          <div class="day-divider-line"></div>
-        </div>
-        <div class="timeline-list">
-          ${morningSlots.map(renderScheduleCard).join("")}
-        </div>
-
-        <div class="day-divider">
-          <span class="day-divider-title">Evening Gala &amp; Dinner</span>
-          <span class="day-divider-sub">3:30 PM onwards</span>
-          <div class="day-divider-line"></div>
-        </div>
-        <div class="timeline-list">
-          ${eveningSlots.map(renderScheduleCard).join("")}
-        </div>`;
+      if (searchQuery) {
+        const haystack = [item.time, item.activity, item.parallel, item.venue].join(" ").toLowerCase();
+        if (!haystack.includes(searchQuery)) return false;
+      }
+      return true;
     }
 
-    function renderTasks() {
-      document.getElementById("tasksContainer").innerHTML = taskTracks.map(function (task) {
-        return `
-          <article class="task-card">
-            <div class="task-num">${escapeHtml(task.id)}</div>
-            <div class="task-content">
-              <h2 class="task-title">${escapeHtml(task.title)}</h2>
-              <div class="task-roles">
-                <div class="role-row">
-                  <span class="role-label">Owner</span>
-                  <span class="owner-pill">${escapeHtml(task.owner)}</span>
+    function renderSchedule() {
+      const container = document.getElementById("scheduleContainer");
+      let html = "";
+      let totalMatched = 0;
+
+      sessionsData.forEach(function (session) {
+        const filteredItems = session.items.filter(function (item) {
+          return matchesFilters(session.id, item);
+        });
+
+        if (filteredItems.length > 0) {
+          totalMatched += filteredItems.length;
+          html += `
+            <section class="session-block" aria-label="${escapeHtml(session.title)}">
+              <div class="session-banner">
+                <div class="session-banner-left">
+                  <span class="session-badge">${escapeHtml(session.badge)}</span>
+                  <h2 class="session-title">${escapeHtml(session.title)}</h2>
                 </div>
-                <div class="role-row">
-                  <span class="role-label">Supporting Team</span>
-                  <span class="support-pill">${escapeHtml(task.support)}</span>
-                </div>
+                <span class="session-time-pill">${escapeHtml(session.timeRange)}</span>
               </div>
-            </div>
-          </article>`;
+              <div class="timeline-list">
+                ${filteredItems.map(renderEventCard).join("")}
+              </div>
+            </section>`;
+        }
+      });
+
+      if (totalMatched === 0) {
+        html = `
+          <div class="empty-state">
+            <strong>No matching schedule items found</strong>
+            Try clearing your search term or switching back to "All (23)".
+          </div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // HIGH-LEVEL TASK OWNERSHIP DATA (FROM Schedule_GT_V4 (2).xlsx)
+    // =========================================================================
+    const taskOwnershipData = [
+      { num: "01", time: "—", duration: "—", activity: "Student Registration and T-shirt Distribution", ownerBackup: "Sai Krishna", support: "Papu Student", venue: "—" },
+      { num: "02", time: "—", duration: "—", activity: "Teacher Invitation, Facilitation, etc", ownerBackup: "Papu Bhai", support: "Jeetu CSE", venue: "—" },
+      { num: "03", time: "—", duration: "—", activity: "Welcome Drinks, Tea and Coffee Arrangements", ownerBackup: "PD", support: "Amit CSE", venue: "—" },
+      { num: "04", time: "—", duration: "—", activity: "Cake-Cutting Ceremony Coordination", ownerBackup: "Rajiv", support: "Amit CSE", venue: "—" },
+      { num: "05", time: "—", duration: "—", activity: "Mementos Procurement and Distribution", ownerBackup: "Shibasis", support: "Papu Bhai/Babi", venue: "—" },
+      { num: "06", time: "—", duration: "—", activity: "Lunch Service Coordination and Post-Lunch Cleanup", ownerBackup: "Abhishek", support: "Chand", venue: "—" },
+      { num: "07", time: "—", duration: "—", activity: "Music System and DJ Setup", ownerBackup: "Jamie", support: "Deb", venue: "—" },
+      { num: "08", time: "—", duration: "—", activity: "Music and Dance Programme Coordination", ownerBackup: "Babi", support: "Deb", venue: "—" },
+      { num: "09", time: "—", duration: "—", activity: "Evening Snacks Arrangements", ownerBackup: "Jyoti", support: "Nyananshu", venue: "—" },
+      { num: "10", time: "—", duration: "—", activity: "Dinner Service and Guest Facilitation", ownerBackup: "Litu Electrical", support: "Chand", venue: "—" },
+      { num: "11", time: "—", duration: "—", activity: "Group Activities / Games", ownerBackup: "Chand", support: "Deepti/Jubbu", venue: "—" },
+      { num: "12", time: "—", duration: "—", activity: "Overall Coordination, Commutation, Planning & Execution Observation", ownerBackup: "Dada, Pratap, Papu Bhai, Rajiv, Jubbu, Aswini", support: "—", venue: "—" }
+    ];
+
+    let activeOwnerFilter = "";
+
+    function populateOwnerFilter() {
+      const namesSet = new Set();
+      taskOwnershipData.forEach(function (row) {
+        [row.ownerBackup, row.support].forEach(function (field) {
+          if (!field || field === "—") return;
+          field.split(/[\/,&]/).forEach(function (token) {
+            const clean = token.trim();
+            if (clean && !clean.toLowerCase().includes("tbd")) {
+              namesSet.add(clean);
+            }
+          });
+        });
+      });
+      const select = document.getElementById("ownerFilter");
+      Array.from(namesSet).sort().forEach(function (name) {
+        const opt = document.createElement("option");
+        opt.value = name.toLowerCase();
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderOwnership() {
+      const tbody = document.getElementById("ownershipBody");
+      const filtered = taskOwnershipData.filter(function (row) {
+        if (!activeOwnerFilter) return true;
+        const combined = [row.ownerBackup, row.support, row.activity, row.venue].join(" ").toLowerCase();
+        return combined.includes(activeOwnerFilter);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--ink-500);">No tasks found for the selected person.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (row) {
+        const ownerCell = row.ownerBackup && row.ownerBackup !== "—"
+          ? `<span class="owner-pill">${escapeHtml(row.ownerBackup)}</span>`
+          : `<span class="unassigned-muted">Not assigned in sheet</span>`;
+
+        const supportCell = row.support && row.support !== "—"
+          ? `<span class="support-pill">${escapeHtml(row.support)}</span>`
+          : `<span class="unassigned-muted">—</span>`;
+
+        const venueCell = row.venue && row.venue !== "—"
+          ? `<span class="pill ${getVenueClass(row.venue)}">${escapeHtml(row.venue)}</span>`
+          : `<span class="unassigned-muted">—</span>`;
+
+        return `
+          <tr>
+            <td><span class="task-num-badge">${row.num}</span></td>
+            <td style="font-weight:700;color:var(--ink-900);">${escapeHtml(row.activity)}</td>
+            <td>${ownerCell}</td>
+            <td>${supportCell}</td>
+          </tr>`;
       }).join("");
+    }
+
+    function handleOwnerFilter(val) {
+      activeOwnerFilter = val;
+      renderOwnership();
     }
 
     function switchTab(tabName) {
       const isSchedule = tabName === "schedule";
+      const isOwnership = tabName === "ownership";
       document.getElementById("tab-schedule").classList.toggle("active", isSchedule);
-      document.getElementById("tab-tasks").classList.toggle("active", !isSchedule);
+      document.getElementById("tab-ownership").classList.toggle("active", isOwnership);
       document.getElementById("panel-schedule").classList.toggle("active", isSchedule);
-      document.getElementById("panel-tasks").classList.toggle("active", !isSchedule);
+      document.getElementById("panel-ownership").classList.toggle("active", isOwnership);
+    }
+
+    function setFilter(filterKey, btnEl) {
+      activeFilter = filterKey;
+      document.querySelectorAll(".filter-chip").forEach(function (chip) {
+        chip.classList.remove("active");
+      });
+      if (btnEl) btnEl.classList.add("active");
+      renderSchedule();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderSchedule();
     }
 
     renderSchedule();
-    renderTasks();
+    populateOwnerFilter();
+    renderOwnership();
   </script>
 </body>
 </html>
