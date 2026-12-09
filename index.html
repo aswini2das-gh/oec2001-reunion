@@ -158,37 +158,40 @@
       line-height: 1.35;
     }
 
-    .print-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1px solid rgba(243, 210, 132, 0.45);
-      background: rgba(255, 255, 255, 0.1);
+    .header-venue-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      max-width: 340px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(243, 210, 132, 0.42);
+      background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(6px);
       color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 12px;
+      line-height: 1.4;
       flex-shrink: 0;
-      transition: all 0.18s ease;
     }
 
-    .print-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: var(--gold-300);
-      transform: translateY(-1px);
-    }
-
-    .print-btn svg {
+    .header-venue-box svg {
       width: 16px;
       height: 16px;
       color: var(--gold-300);
       flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .header-venue-title {
+      font-weight: 800;
+      color: var(--gold-300);
+      letter-spacing: 0.02em;
+      display: block;
+    }
+
+    .header-venue-addr {
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
     }
 
     /* =========================================================================
@@ -927,6 +930,14 @@
         padding-right: 14px;
       }
 
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .header-venue-box {
+        max-width: 100%;
+      }
+
       .notes-grid {
         grid-template-columns: 1fr;
       }
@@ -988,13 +999,16 @@
         font-size: 11.5px;
       }
 
-      .print-btn {
-        padding: 8px 10px;
-        min-height: 36px;
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
 
-      .print-btn .btn-label {
-        display: none;
+      .header-venue-box {
+        max-width: 100%;
+        width: 100%;
+        font-size: 11.5px;
+        padding: 8px 11px;
       }
 
       .kpi-grid {
@@ -1135,12 +1149,16 @@
         </div>
       </div>
 
-      <button type="button" class="print-btn" onclick="window.print()" aria-label="Print Event Master Schedule">
+      <div class="header-venue-box" aria-label="Event Venue Address">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
-        <span class="btn-label">Print Schedule</span>
-      </button>
+        <div>
+          <span class="header-venue-title">Venue: KM Convention</span>
+          <span class="header-venue-addr">Tankapani Rd, Laxmi Vihar, Baragarh, Bankual, Bhubaneswar, Odisha 751002 (near Sai Mandir)</span>
+        </div>
+      </div>
     </div>
   </header>
 
